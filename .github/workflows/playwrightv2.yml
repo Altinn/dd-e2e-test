@@ -196,7 +196,7 @@ jobs:
 
       # Named per attempt: a re-run keeps the earlier attempt's artifacts, and
       # deploy-pages refuses to choose between two named github-pages.
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: plain-report
           name: github-pages-${{ github.run_attempt }}
@@ -299,7 +299,7 @@ jobs:
 
       - name: Send Slack notification
         if: steps.check.outputs.configured == 'true'
-        uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
           webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
           webhook-type: incoming-webhook
